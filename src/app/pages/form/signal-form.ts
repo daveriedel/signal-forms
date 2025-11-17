@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 import {
   schema,
   applyWhenValue,
@@ -35,7 +35,6 @@ interface Telwerk {
   selector: 'app-signal-form-page',
   imports: [Field, RadioOption, Button, Card, MInput, RadioGroup],
   templateUrl: './signal-form.html',
-  styleUrl: './signal-form.css',
 })
 export class SignalFormPage {
   protected readonly title = signal('signal-forms');
@@ -85,6 +84,18 @@ export class SignalFormPage {
     required(p.telwerkAfleesbaar, { message: 'Dit veld is verplicht' });
     applyEach(p.telwerken, this.telwerkenSchema);
   });
+
+  constructor() {
+    effect(() => {
+      const telwerkAfleesbaar = this.leesbaar();
+      if (telwerkAfleesbaar === 'false') {
+        this.meterRegistratieModel.update((current) => ({
+          ...current,
+          telwerken: [],
+        }));
+      }
+    });
+  }
 
   onAddTelwerk() {
     const telwerken = [

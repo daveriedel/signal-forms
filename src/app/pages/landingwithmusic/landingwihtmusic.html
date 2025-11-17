@@ -1,0 +1,35 @@
+<div class="h-dvh w-dvw flex overflow-hidden relative">
+  <span class="m-auto text-center text-5xl text-white relative">
+    <span class="inline-block rocket-orbit-left">🚀</span>
+    <span class="fire-bounce">🔥</span>
+    <span class="burning-glow"></span>
+    <h1
+      class="relative z-10 inline bg-linear-to-r from-amber-200 via-orange-400 to-amber-200 bg-clip-text font-display text-6xl tracking-tight text-transparent"
+    >
+      Angular 21
+    </h1>
+    <span class="fire-bounce">🔥</span>
+    <span class="inline-block rocket-orbit-right">🚀</span>
+    <h2 class="text-sm">En meer recente Angular wijzigingen</h2>
+  </span>
+  <div class="absolute bottom-1/5 w-full flex justify-center z-10">
+    <div class="mr-8 text-white text-center flex gap-2">
+      @for (navItem of pages; track navItem.path) {
+        <app-navcard [navProps]="navItem" />
+      }
+    </div>
+  </div>
+
+  <div class="absolute top-5 right-5 text-white text-sm">
+    <iframe
+      height="225"
+      width="400"
+      src="https://www.youtube.com/embed/Lei58UXZzUQ?list=RDLei58UXZzUQ&start=120&autoplay=1"
+      title='Knocked Loose "Billy No Mates" // "Counting Worms" (Official Music Video)'
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  </div>
+</div>

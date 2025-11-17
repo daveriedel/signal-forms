@@ -4,11 +4,17 @@ import { LandingPage } from './pages/landing/landing';
 import { Naming } from './pages/naming/naming';
 import { Test } from './pages/test/test';
 import { Rendering } from './pages/rendering/rendering';
+import { Powerpoint } from './powerpoint/powerpoint';
+import { LandingWithMusic } from './pages/landingwithmusic/landingwithmusic';
 
 export const routes: Routes = [
   {
-    component: LandingPage,
+    component: Powerpoint,
     path: '',
+  },
+  {
+    component: LandingPage,
+    path: 'landing',
   },
   {
     component: SignalFormPage,
@@ -25,5 +31,9 @@ export const routes: Routes = [
   {
     component: Rendering,
     path: 'rendering',
+  },
+  {
+    component: LandingWithMusic,
+    path: 'landingwithmusic',
   },
 ];
