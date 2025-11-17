@@ -23,7 +23,7 @@ export class LandingPage {
     {
       path: 'naming',
       imgSrc: 'naming.png',
-      label: 'Naming',
+      label: 'Naming and conventions',
     },
     {
       path: 'rendering',

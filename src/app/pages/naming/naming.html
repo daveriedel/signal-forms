@@ -1,6 +1,11 @@
 <div class="h-dvh w-dvw flex overflow-hidden relative count">
   <div class="m-auto text-center text-white">
     @if (activePage() === 0) {
+      <h2
+        class="inline bg-linear-to-r from-indigo-200 via-sky-400 to-indigo-200 bg-clip-text font-display text-2xl tracking-tight text-transparent"
+      >
+        Vroegah
+      </h2>
       <ul class="mb-8">
         <li class="text-2xl">afhandeltaak-meterwissel.component.ts</li>
         <li class="text-2xl">afhandeltaak-meterwissel.component.spec.ts</li>
@@ -24,13 +29,19 @@
     }
 
     @if (activePage() === 1) {
+      <h2
+        class="inline bg-linear-to-r from-indigo-200 via-sky-400 to-indigo-200 bg-clip-text font-display text-2xl tracking-tight text-transparent"
+      >
+        De hippe nieuwe manier
+      </h2>
+
+      <ul class="mb-8">
+        <li class="text-2xl">afhandeltaak-meterwissel.ts</li>
+        <li class="text-2xl">afhandeltaak-meterwissel.spec.ts</li>
+        <li class="text-2xl">afhandeltaak-meterwissel.stories.ts</li>
+        <li class="text-2xl">meterwissel-prefill-handler.ts</li>
+      </ul>
       <app-card>
-        <ul class="mb-8">
-          <li class="text-2xl">afhandeltaak-meterwissel.ts</li>
-          <li class="text-2xl">afhandeltaak-meterwissel.spec.ts</li>
-          <li class="text-2xl">afhandeltaak-meterwissel.stories.ts</li>
-          <li class="text-2xl">meterwissel-prefill-handler.ts</li>
-        </ul>
         <div class="w-full flex justify-items-center">
           <div class="m-auto mb-8 flex flex-col">
             <img src="nextjs.png" class="" />
@@ -77,6 +88,45 @@
           }
         }
       </app-card>
+    }
+
+    @if (activePage() === 4) {
+      <h2
+        class="inline bg-linear-to-r from-indigo-200 via-sky-400 to-indigo-200 bg-clip-text font-display text-2xl tracking-tight text-transparent"
+      >
+        Old-school, niet meer doen
+      </h2>
+      <pre><code>
+constructor(
+    private readonly ui5Service: Ui5Service,
+    private readonly changeDetectorRef: ChangeDetectorRef,
+    private readonly spinnerOverlayService: SpinnerOverlayService,
+    private readonly router: Router,
+    private readonly notificationService: NotificationService,
+    private readonly fb: FormBuilder
+  ) {{ '{' }}{{'}'}}
+</code></pre>
+
+      <div class="mb-4">
+        <app-button [props]="{ text: 'yeeeet!' }" (clicked)="onYeetClicked()"></app-button>
+      </div>
+    }
+
+    @if (activePage() === 5) {
+      <h2
+        class="inline bg-linear-to-r from-indigo-200 via-sky-400 to-indigo-200 bg-clip-text font-display text-2xl tracking-tight text-transparent"
+      >
+        Dit is zoals de jeugd het doet
+      </h2>
+      <pre><code>
+        ui5Service = inject(Ui5Service);
+        changeDetectorRef = inject(ChangeDetectorRef);
+        constructor() {{ '{' }}{{'}'}}
+</code></pre>
+
+      <div class="mb-4">
+        <app-button [props]="{ text: 'yeeeet!' }" (clicked)="onYeetClicked()"></app-button>
+      </div>
     }
   </div>
 </div>

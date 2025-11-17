@@ -49,7 +49,7 @@ export class SignalFormPage {
     discipline: 'G',
     kloptHetMeternummer: null,
     aangetroffenMeternummer: null,
-    telwerkAfleesbaar: 'false',
+    telwerkAfleesbaar: 'true',
     telwerken: [
       {
         telwerkID: 0,
@@ -85,17 +85,14 @@ export class SignalFormPage {
     applyEach(p.telwerken, this.telwerkenSchema);
   });
 
-  constructor() {
-    effect(() => {
-      const telwerkAfleesbaar = this.leesbaar();
-      if (telwerkAfleesbaar === 'false') {
-        this.meterRegistratieModel.update((current) => ({
-          ...current,
-          telwerken: [],
-        }));
-      }
-    });
-  }
+  sortTelwerkenByMeterstand = () => {
+    this.meterRegistratieModel.update((current) => ({
+      ...current,
+      telwerken: [...current.telwerken].sort((a, b) => {
+        return a.meterstand! - b.meterstand!;
+      }),
+    }));
+  };
 
   onAddTelwerk() {
     const telwerken = [
@@ -104,7 +101,7 @@ export class SignalFormPage {
         telwerkID: this.meterRegistratieModel().telwerken.length,
         plausibeleOndergrens: 0,
         plausibeleBovengrens: 100,
-        meterstand: 0,
+        meterstand: null,
       },
     ];
 
@@ -129,6 +126,31 @@ export class SignalFormPage {
       .errors()
       .map((e) => e.message)
       .join(', ');
+  }
+
+  onAfleesbaarChanged() {
+    //effect is not the correct way to handle state changes based on other state changes
+    //explicitly handle the change in the event handler
+
+    // METHOD 1: update the model directly
+    // this.meterRegistratieModel.update((current) => ({
+    //   ...current,
+    //   telwerken: [....]
+    // });
+    //
+    // METHOD 2: update the form value directly
+    this.meterRegistratieForm.telwerken().value.set(
+      this.meterRegistratieForm.telwerkAfleesbaar().value() === 'true'
+        ? [
+            {
+              telwerkID: 0,
+              plausibeleOndergrens: null,
+              plausibeleBovengrens: null,
+              meterstand: null,
+            },
+          ]
+        : [],
+    );
   }
 
   get meterAfgeslotenRadiooptions(): RadioGroupProps<string> {

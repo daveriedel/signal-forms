@@ -1,4 +1,10 @@
 <label class="flex items-center gap-2 cursor-pointer my-2">
-  <input type="radio" [value]="option()?.value" [field]="$any(option()?.field)" class="w-6 h-6" />
+  <input
+    type="radio"
+    [value]="option()?.value"
+    [field]="$any(option()?.field)"
+    class="w-6 h-6"
+    (input)="changed.emit()"
+  />
   {{ option()?.viewValue }}
 </label>

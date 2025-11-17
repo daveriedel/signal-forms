@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { Field, FieldTree } from '@angular/forms/signals';
 
 export interface Option<T> {
@@ -13,4 +13,5 @@ export interface Option<T> {
 })
 export class RadioOption<T> {
   option = input.required<Option<T>>();
+  changed = output<void>();
 }

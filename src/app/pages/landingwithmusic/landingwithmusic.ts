@@ -24,7 +24,7 @@ export class LandingWithMusic {
     {
       path: 'naming',
       imgSrc: 'naming.png',
-      label: 'Naming',
+      label: 'Naming and conventions',
     },
     {
       path: 'rendering',

@@ -11,6 +11,8 @@ enum NamingPages {
   NEWMETHOD,
   PRIVATE,
   OUTPUT,
+  INJECTOLD,
+  INJECTNEW,
 }
 
 interface QuestionModel {
@@ -151,8 +153,8 @@ export class Naming {
         this.resetState();
         const page = Number(this.activePage());
         this.activePage.set(page + 1);
-        if (this.activePage() > NamingPages.OUTPUT) {
-          this.router.navigate(['/']);
+        if (this.activePage() > NamingPages.INJECTNEW) {
+          this.router.navigate(['/landing']);
         }
       }
     }, 1000);

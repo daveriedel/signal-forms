@@ -11,7 +11,10 @@
           <div class="flex flex-col w-[250px]">
             <div class="">
               <app-radio-group [props]="meterAfgeslotenRadiooptions" />
-              <app-radio-group [props]="telwerkAfleesbaarRadiooptions" />
+              <app-radio-group
+                [props]="telwerkAfleesbaarRadiooptions"
+                (changed)="onAfleesbaarChanged()"
+              />
             </div>
             @if (meterRegistratieForm.telwerkAfleesbaar().value() === 'true') {
               <div
@@ -57,6 +60,11 @@
           <app-button
             (clicked)="onRemoveTelwerk()"
             [props]="{ text: '- Telwerk', type: 'secondary' }"
+            [class]="'mt-4'"
+          ></app-button>
+          <app-button
+            (clicked)="sortTelwerkenByMeterstand()"
+            [props]="{ text: 'Sort by meterstand', type: 'secondary' }"
             [class]="'mt-4'"
           ></app-button>
         </span>
