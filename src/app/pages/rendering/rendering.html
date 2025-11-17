@@ -1,0 +1,172 @@
+<div class="h-dvh w-dvw flex overflow-hidden relative count">
+  <div class="w-full mx-auto px-4 py-8">
+    <div>
+      <div class="m-auto text-center text-white">
+        <h1 class="text-4xl mb-8">Rendering strategieën in Angular</h1>
+      </div>
+    </div>
+    <div>
+      <div class="flex flex-row w-full items-stretch">
+        @if (activePage() !== '') {
+          <div class="flex-1">
+            <app-card>
+              @if (activePage() === 'csr') {
+                <article class="bg-gray-800 rounded-lg p-6 mb-8 shadow">
+                  <h2 class="text-2xl font-semibold text-green-400 mb-4">
+                    Client Side Rendering (CSR)
+                  </h2>
+                  <div class="mb-4">
+                    <h3 class="font-medium mb-1">✅ Wanneer gebruiken:</h3>
+                    <ul class="list-disc list-inside ml-4 mb-2">
+                      <li>Interactie-applicaties (dashboards, admin panels)</li>
+                      <li>Real-time applicaties</li>
+                      <li>Interne tools waar SEO niet belangrijk is</li>
+                      <li>Single-page applicaties met complexe client-side state</li>
+                    </ul>
+                    <h3 class="font-medium mb-1">❌ Vermijden bij:</h3>
+                    <ul class="list-disc list-inside ml-4">
+                      <li>Publieke content die SEO nodig heeft</li>
+                      <li>Pagina's waar initiële laadtijd cruciaal is</li>
+                    </ul>
+                  </div>
+                  <table class="w-full text-sm text-left text-gray-300 mb-2">
+                    <thead>
+                      <tr>
+                        <th class="py-1 px-2 font-semibold">Aspect</th>
+                        <th class="py-1 px-2 font-semibold">Impact</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="py-1 px-2">SEO</td>
+                        <td class="py-1 px-2">
+                          Slecht - content niet zichtbaar voor crawlers tot JS draait
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-1 px-2">Initiële laadtijd</td>
+                        <td class="py-1 px-2">
+                          Langzamer - eerst JavaScript downloaden en uitvoeren
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="py-1 px-2">Interactiviteit</td>
+                        <td class="py-1 px-2">Direct na laden</td>
+                      </tr>
+                      <tr>
+                        <td class="py-1 px-2">Serverbehoefte</td>
+                        <td class="py-1 px-2">Minimaal</td>
+                      </tr>
+                      <tr>
+                        <td class="py-1 px-2">Complexiteit</td>
+                        <td class="py-1 px-2">Eenvoudig</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </article>
+              } @else if (activePage() === 'ssr') {
+                <article class="bg-gray-800 rounded-lg p-6 mb-8 shadow">
+                  <h2 class="text-2xl font-semibold text-blue-400 mb-4">
+                    Server Side Rendering (SSR)
+                  </h2>
+                  <div class="mb-4">
+                    <h3 class="font-medium mb-1">✅ Wanneer gebruiken:</h3>
+                    <ul class="list-disc list-inside ml-4 mb-2">
+                      <li>E-commerce productpagina's (dynamische prijzen/voorraad)</li>
+                      <li>Nieuwswebsites en social media feeds</li>
+                      <li>Gepersonaliseerde content die vaak verandert</li>
+                    </ul>
+                    <h3 class="font-medium mb-1">❌ Vermijden bij:</h3>
+                    <ul class="list-disc list-inside ml-4">
+                      <li>Statische content (gebruik SSG)</li>
+                      <li>Wanneer serverkosten belangrijk zijn</li>
+                    </ul>
+                  </div>
+                  <table class="w-full text-sm text-left text-gray-300 mb-2">
+                    <thead>
+                      <tr>
+                        <th class="py-1 px-2 font-semibold">Aspect</th>
+                        <th class="py-1 px-2 font-semibold">Impact</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="py-1 px-2">SEO</td>
+                        <td class="py-1 px-2">Uitstekend - volledige HTML voor crawlers</td>
+                      </tr>
+                      <tr>
+                        <td class="py-1 px-2">Initiële laadtijd</td>
+                        <td class="py-1 px-2">Snel - directe zichtbaarheid</td>
+                      </tr>
+                      <tr>
+                        <td class="py-1 px-2">Interactiviteit</td>
+                        <td class="py-1 px-2">Vertraagd tot hydratatie</td>
+                      </tr>
+                      <tr>
+                        <td class="py-1 px-2">Serverbehoefte</td>
+                        <td class="py-1 px-2">Server vereist</td>
+                      </tr>
+                      <tr>
+                        <td class="py-1 px-2">Personalisatie</td>
+                        <td class="py-1 px-2">Volledig mogelijk</td>
+                      </tr>
+                      <tr>
+                        <td class="py-1 px-2">Serverkosten</td>
+                        <td class="py-1 px-2">Hoger</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </article>
+              } @else if (activePage() === 'ssg') {
+                <article class="bg-gray-800 rounded-lg p-6 mb-8 shadow">
+                  <h2 class="text-2xl font-semibold text-yellow-400 mb-4">
+                    Static Site Generation (SSG)
+                  </h2>
+                  <div class="mb-4">
+                    <h3 class="font-medium mb-1">✅ Wanneer gebruiken:</h3>
+                    <ul class="list-disc list-inside ml-4 mb-2">
+                      <li>Marketingpagina's en landingspagina's</li>
+                      <li>Blogposts en documentatie</li>
+                      <li>Productcatalogi met stabiele content</li>
+                      <li>Content die niet per gebruiker verandert</li>
+                    </ul>
+                    <h3 class="font-medium mb-1">❌ Vermijden bij:</h3>
+                    <ul class="list-disc list-inside ml-4">
+                      <li>Gebruikersspecifieke content</li>
+                      <li>Vaak veranderende data</li>
+                      <li>Real-time informatie</li>
+                    </ul>
+                  </div>
+                </article>
+              }
+            </app-card>
+          </div>
+          <div class="flex-1 flex items-center justify-center p-4">
+            <img [src]="currentImage" alt="" class="flex-1 object-contain" />
+          </div>
+        }
+      </div>
+    </div>
+    <div class="flex justify-center justify-items-center w-full gap-4 p-2 mt-4">
+      <app-button
+        [props]="{ text: 'Client side rendering' }"
+        (clicked)="onCsClicked()"
+      ></app-button>
+      <app-button
+        [props]="{ text: 'Server side rendering' }"
+        (clicked)="onSsClicked()"
+      ></app-button>
+      <app-button
+        [props]="{ text: 'Static site generation' }"
+        (clicked)="onSsgClicked()"
+      ></app-button>
+    </div>
+
+    <div class="w-full">
+      <p class="mb-4 text-center m-auto w-full">
+        Kies een rendering strategie om meer te leren over hoe Angular applicaties worden
+        weergegeven.
+      </p>
+    </div>
+  </div>
+</div>

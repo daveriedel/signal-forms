@@ -1,0 +1,183 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+@keyframes rocket-orbit-left {
+  0% {
+    transform: translateX(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  10% {
+    transform: translateX(-30px) rotate(-10deg) scale(1.1);
+    opacity: 1;
+  }
+  40% {
+    transform: translateX(-120vw) rotate(-60deg) scale(0.7);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(120vw) rotate(60deg) scale(0.7);
+    opacity: 0;
+  }
+  90% {
+    transform: translateX(30px) rotate(10deg) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes rocket-orbit-right {
+  0% {
+    transform: translateX(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  10% {
+    transform: translateX(30px) rotate(10deg) scale(1.1);
+    opacity: 1;
+  }
+  40% {
+    transform: translateX(120vw) rotate(60deg) scale(0.7);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-120vw) rotate(-60deg) scale(0.7);
+    opacity: 0;
+  }
+  90% {
+    transform: translateX(-30px) rotate(-10deg) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+.rocket-orbit-left {
+  animation: rocket-orbit-left 4s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  display: inline-block;
+}
+.rocket-orbit-right {
+  animation: rocket-orbit-right 4s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  display: inline-block;
+}
+
+/* Fire bounce animation */
+@keyframes fire-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  20% {
+    transform: translateY(-10px) scale(1.1);
+  }
+  40% {
+    transform: translateY(-20px) scale(1.2);
+  }
+  60% {
+    transform: translateY(-10px) scale(1.1);
+  }
+  80% {
+    transform: translateY(0) scale(1);
+  }
+}
+.fire-bounce {
+  display: inline-block;
+  animation: fire-bounce 1s infinite cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  filter: drop-shadow(0 0 8px #ff9800) drop-shadow(0 0 16px #ff5722);
+}
+
+.burning-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 420px;
+  height: 120px;
+  transform: translate(-50%, -60%);
+  z-index: 1;
+  background: radial-gradient(ellipse at center, #ff9800 0%, #ff5722 40%, transparent 80%);
+  filter: blur(32px) brightness(1.3);
+  opacity: 0.7;
+  pointer-events: none;
+}
+@keyframes slide-fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.enter-animation {
+  animation: slide-fade 1s;
+}
+
+.enter-animation {
+  animation: slide-fade 1s;
+}
+.leaving {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 500ms ease-out,
+    transform 500ms ease-out;
+}
+
+@keyframes zoom-in {
+  from {
+    transform: scale(0.2);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes zoom-out {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.2);
+    opacity: 0.5;
+  }
+}
+/* Target view transition pseudo-elements */
+::view-transition-old(count),
+::view-transition-new(count) {
+  animation-duration: 400ms;
+}
+::view-transition-old(count) {
+  animation-name: zoom-out;
+}
+::view-transition-new(count) {
+  animation-name: zoom-in;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(80vh) rotate(360deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(720deg) scale(0.8);
+  }
+}
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 16px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+  z-index: 9999;
+}

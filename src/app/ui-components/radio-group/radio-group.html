@@ -1,0 +1,8 @@
+<div class="mt-2">
+  <p class="text-slate-300">{{ props().label }}</p>
+  <div class="ml-2">
+    @for (option of parsedOptions(); track option.value) {
+      <app-radio-option [option]="option" />
+    }
+  </div>
+</div>

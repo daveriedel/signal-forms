@@ -1,0 +1,19 @@
+<main class="main bg-gradient-to-r from-[#193049] to-[#11293D] h-dvh flex text-white">
+  <router-outlet />
+  <a routerLink="/" class="bg-[#FF8F18] w-14 h-14 absolute bottom-10 left-10 rounded-full flex"
+    ><img src="home.png" class="h-10 m-auto"
+  /></a>
+
+  <div class="absolute bottom-24 left-5 flex items-center space-x-2">
+    <!-- Arrow SVG pointing down-left -->
+    <svg width="40" height="40" viewBox="0 0 40 40" class="text-white rotate-[-45deg]">
+      <path
+        d="M20 0 L20 30 M20 30 L10 20 M20 30 L30 20"
+        stroke="currentColor"
+        stroke-width="3"
+        fill="none"
+      />
+    </svg>
+    <span class="bg-black bg-opacity-60 px-2 py-1 rounded text-xs">Huisgemaakt in paint</span>
+  </div>
+</main>
